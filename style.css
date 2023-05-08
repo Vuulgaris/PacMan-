@@ -41,7 +41,7 @@ h1{
     width: 20px;
     height: 20px;
     position: absolute;
-    background-image: url(/images/pacman.gif);
+    background-image: url(images/pacman.gif);
     background-position: center;
     background-repeat: no-repeat;
     background-size: contain;
@@ -56,7 +56,7 @@ h1{
     width: 20px;
     height: 20px;
     position: absolute;
-    background-image: url(/images/ghost.gif);
+    background-image: url(images/ghost.gif);
     background-position: center;
     background-repeat: no-repeat;
     background-size: contain;
@@ -72,7 +72,7 @@ h1{
     width: 20px;
     height: 20px;
     position: absolute;
-    background-image: url(/images/N0f.gif);
+    background-image: url(images/N0f.gif);
     background-position: center;
     background-repeat: no-repeat;
     background-size: contain;
@@ -88,7 +88,7 @@ h1{
     width: 20px;
     height: 20px;
     position: absolute;
-    background-image: url(/images/YMXv.gif);
+    background-image: url(images/YMXv.gif);
     background-position: center;
     background-repeat: no-repeat;
     background-size: contain;
@@ -104,7 +104,7 @@ h1{
     width: 25px;
     height: 25px;
     position: absolute;
-    background-image: url(/images/blue.gif);
+    background-image: url(images/blue.gif);
     background-position: center;
     background-repeat: no-repeat;
     background-size: contain;
@@ -143,7 +143,7 @@ h1{
     height: 20px;
     border: 2pt solid black;
     display: inline-flex;
-    background-image: url(/images/coin.gif);
+    background-image: url(images/coin.gif);
     background-position: center;
     background-repeat: no-repeat;
 }
