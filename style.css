@@ -13,7 +13,7 @@ body{
     height: 20px;
     border: 2pt solid black;
     display: inline-flex;
-    background-image: url(/images/star.gif);
+    background-image: url(images/star.gif);
     background-position: center;
     background-repeat: no-repeat;
     background-size: contain;
