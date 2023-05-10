@@ -33,6 +33,24 @@ let container = document.getElementById("container")
             [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]]
 
 //funks
+var intro_played = false;
+		function playIntroTune() {
+			if (!intro_played) {
+				var intro = new Audio('tunes/Intro.mp3');
+				intro.play();
+				intro_played = true;
+			}
+		}
+		document.addEventListener("keydown", playIntroTune);
+
+var death_Played = false;
+		function Death() {
+			if (!death_Played) {
+				var death = new Audio('tunes/Death.mp3');
+				death.play();
+				death_Played = true;
+			}
+		}
 
 function displayGrid(){
     container.innerHTML= null
@@ -67,8 +85,7 @@ function coinCheck(){
 function lossCheck(ghost_style) {
     if ((pac_style.top === ghost_style.top) && (pac_style.left === ghost_style.left) && ready === true) {
         gameover.style.display = 'flex';
-        var audio = new Audio('tunes/Death.mp3');
-        audio.play();
+        Death()
         pac_style.display = 'none';
         ghost1_style.display = 'none';
         ghost2_style.display = 'none';
@@ -144,6 +161,10 @@ function ghosted(ghost_x, ghost_y, last_dir, ghost_style) {
         ghost_style.top = (ghost_y * 30) + 'px';
         ghost_y++;
     }
+    if ((grid[ghost_y-1][ghost_x] != 2) && last_dir === 3) {
+        ghost_style.left = (ghost_y * 30) + 'px';
+        ghost_y--;
+    }
 
     if (ghost_y === 16) {
         ghost_y = 1;
@@ -191,6 +212,8 @@ if(lost === true){
 
 }
 }, 200);
+
+
 
 
 
