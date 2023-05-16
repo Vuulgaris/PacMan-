@@ -75,6 +75,7 @@ function lossCheck(ghost_style) {
         ghost2_style.display = 'none';
         ghost3_style.display = 'none';
         ghost4_style.display = 'none';
+        ready = true
         lost = true
     }
 }
