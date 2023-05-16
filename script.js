@@ -1,4 +1,3 @@
-
 let container = document.getElementById("container")
     pac_style = document.getElementById("pacman").style
     ghost1_style = document.getElementById("ghost1").style
@@ -68,6 +67,13 @@ function coinCheck(){
 function lossCheck(ghost_style) {
   if ((pac_style.top === ghost_style.top) && (pac_style.left === ghost_style.left) && ready === true) {
     gameover.style.display = 'flex';
+
+    if (!audioPlayed) { // Check if the audio has already been played
+      var audio = new Audio('/tunes/Death.mp3');
+      audio.play();
+      audioPlayed = true; // Set the flag to indicate that the audio has been played
+    }
+
     pac_style.display = 'none';
     ghost1_style.display = 'none';
     ghost2_style.display = 'none';
@@ -205,5 +211,4 @@ if(lost === true){
 
 }
 }, 200);
-
 
