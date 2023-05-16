@@ -11,6 +11,7 @@ let container = document.getElementById("container")
     ghost4 = {x:1, y:1, last_dir: parseInt(Math.random()*4)};
     score = 0
     lost = false
+    audioPlayed = false
     ready = false 
     spin = 0
     grid = [[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
