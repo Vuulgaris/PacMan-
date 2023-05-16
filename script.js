@@ -11,7 +11,6 @@ let container = document.getElementById("container")
     ghost4 = {x:1, y:1, last_dir: parseInt(Math.random()*4)};
     score = 0
     lost = false
-    audioPlayed = false
     ready = false 
     spin = 0
     grid = [[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
@@ -66,22 +65,17 @@ function coinCheck(){
     }
 }
 function lossCheck(ghost_style) {
-  if ((pac_style.top === ghost_style.top) && (pac_style.left === ghost_style.left) && ready === true) {
-    gameover.style.display = 'flex';
-
-    if (!audioPlayed) { // Check if the audio has already been played
-      var audio = new Audio('tunes/Death.mp3');
-      audio.play();
-      audioPlayed = true; // Set the flag to indicate that the audio has been played
+    if ((pac_style.top === ghost_style.top) && (pac_style.left === ghost_style.left) && ready === true) {
+        gameover.style.display = 'flex';
+        var audio = new Audio('/tunes/Death.mp3');
+        audio.play();
+        pac_style.display = 'none';
+        ghost1_style.display = 'none';
+        ghost2_style.display = 'none';
+        ghost3_style.display = 'none';
+        ghost4_style.display = 'none';
+        lost = true
     }
-
-    pac_style.display = 'none';
-    ghost1_style.display = 'none';
-    ghost2_style.display = 'none';
-    ghost3_style.display = 'none';
-    ghost4_style.display = 'none';
-    lost = true;
-  }
 }
 
 
