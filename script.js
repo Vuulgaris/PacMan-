@@ -16,41 +16,24 @@ let container = document.getElementById("container")
     spin = 0
     grid = [[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
             [2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2],
-            [2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2, 1, 2],
-            [2, 1, 2, 1, 1, 2, 1, 2, 1, 1, 2, 1, 2, 1, 2],
-            [2, 1, 2, 1, 2, 2, 2, 2, 2, 1, 2, 1, 2, 1, 2],
-            [2, 1, 2, 1, 2, 1, 1, 1, 2, 1, 2, 1, 2, 1, 2],
-            [2, 1, 2, 2, 2, 1, 2, 1, 2, 1, 2, 2, 2, 1, 2],
+            [2, 1, 1, 2, 1, 1, 1, 1, 1, 2, 2, 1, 2, 1, 2],
+            [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 2],
+            [2, 1, 1, 1, 1, 1, 2, 2, 2, 1, 2, 1, 2, 1, 2],
+            [2, 1, 1, 1, 2, 1, 1, 1, 2, 1, 2, 1, 2, 1, 2],
+            [2, 1, 1, 2, 2, 1, 2, 1, 2, 1, 2, 2, 2, 1, 2],
             [2, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1, 2],
-            [2, 1, 1, 2, 2, 1, 2, 2, 2, 1, 2, 2, 2, 2, 2],
+            [2, 1, 1, 1, 2, 1, 2, 2, 2, 1, 2, 2, 2, 2, 2],
+            [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 2],
+            [2, 2, 1, 1, 2, 2, 2, 0, 2, 2, 2, 1, 1, 2, 2],
             [2, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 2],
-            [2, 2, 2, 1, 2, 2, 2, 0, 2, 2, 2, 1, 1, 2, 2],
-            [2, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 2],
-            [2, 2, 3, 2, 2, 1, 2, 2, 2, 1, 2, 2, 2, 1, 2],
+            [2, 2, 3, 2, 1, 1, 2, 2, 2, 1, 2, 2, 2, 1, 2],
             [2, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1, 2],
             [2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2],
             [2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2],
             [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]]
 
-//funks
-var intro_played = false;
-		function playIntroTune() {
-			if (!intro_played) {
-				var intro = new Audio('tunes/Intro.mp3');
-				intro.play();
-				intro_played = true;
-			}
-		}
-		document.addEventListener("keydown", playIntroTune);
 
-var death_Played = false;
-		function Death() {
-			if (!death_Played) {
-				var death = new Audio('tunes/Death.mp3');
-				death.play();
-				death_Played = true;
-			}
-		}
+//funks
 
 function displayGrid(){
     container.innerHTML= null
@@ -85,7 +68,8 @@ function coinCheck(){
 function lossCheck(ghost_style) {
     if ((pac_style.top === ghost_style.top) && (pac_style.left === ghost_style.left) && ready === true) {
         gameover.style.display = 'flex';
-        Death()
+        var audio = new Audio('/tunes/Death.mp3');
+        audio.play();
         pac_style.display = 'none';
         ghost1_style.display = 'none';
         ghost2_style.display = 'none';
@@ -147,32 +131,42 @@ document.addEventListener("keyup", function (event) {
 });
 intialize()
 
-//ghost movements
 function ghosted(ghost_x, ghost_y, last_dir, ghost_style) {
-    if ((grid[ghost_y][ghost_x]< grid[0].length) && last_dir === 0) {
-        ghost_style.left = (ghost_x * 30) + 'px';
-        ghost_x++;
+    var pac_x = pacman.x; // Assuming pacman_x is the x-coordinate of Pacman
+    var pac_y = pacman.y; // Assuming pacman_y is the y-coordinate of Pacman
+  
+    var random_move = Math.random() < 0.3; // Change the probability to adjust the randomness
+  
+    var directions = [0, 1, 2, 3];
+    directions.splice(last_dir, 1);
+  
+    var random_dir = directions[Math.floor(Math.random() * directions.length)];
+  
+    if (random_dir === 0 && ghost_x < pac_x && grid[ghost_y][ghost_x + 1] !== 2) {
+      ghost_x++;
+    } else if (random_dir === 1 && ghost_x > pac_x && grid[ghost_y][ghost_x - 1] !== 2) {
+      ghost_x--;
+    } else if (random_dir === 2 && ghost_y < pac_y && grid[ghost_y + 1][ghost_x] !== 2) {
+      ghost_y++;
+    } else if (random_dir === 3 && ghost_y > pac_y && grid[ghost_y - 1][ghost_x] !== 2) {
+      ghost_y--;
     }
-    if ((grid[ghost_y][ghost_x - 1] != 2) && last_dir === 1) {
-        ghost_style.left = (ghost_x * 30) + 'px';
-        ghost_x--;
-    }
-    if (last_dir === 2) {
-        ghost_style.top = (ghost_y * 30) + 'px';
-        ghost_y++;
-    }
-    if ((grid[ghost_y-1][ghost_x] != 2) && last_dir === 3) {
-        ghost_style.left = (ghost_y * 30) + 'px';
-        ghost_y--;
-    }
-
+  
+    last_dir = random_dir;
+  
+    ghost_style.left = (ghost_x * 30) + 'px';
+    ghost_style.top = (ghost_y * 30) + 'px';
+  
     if (ghost_y === 16) {
-        ghost_y = 1;
-        ghost_x = parseInt(Math.random()*10+1);
-        console.log(ghost_x)
+      ghost_y = 1;
+      ghost_x = parseInt(Math.random() * 10 + 1);
+      console.log(ghost_x);
     }
-    return [ghost_x, ghost_y];
-}
+  
+    return [ghost_x, ghost_y, last_dir];
+  }
+  
+
 
 setInterval(() => {
     ready = true
@@ -212,9 +206,6 @@ if(lost === true){
 
 }
 }, 200);
-
-
-
 
 
 
