@@ -11,6 +11,7 @@ let container = document.getElementById("container")
     ghost3 = {x:1, y:1, last_dir: parseInt(Math.random()*4)};
     ghost4 = {x:1, y:1, last_dir: parseInt(Math.random()*4)};
     score = 0
+    audioPlayed = false
     lost = false
     ready = false 
     spin = 0
@@ -73,6 +74,12 @@ function lossCheck(ghost_style) {
       var audio = new Audio('/tunes/Death.mp3');
       audio.play();
       audioPlayed = true; // Set the flag to indicate that the audio has been played
+      pac_style.display = 'none';
+      ghost1_style.display = 'none';
+      ghost2_style.display = 'none';
+      ghost3_style.display = 'none';
+      ghost4_style.display = 'none';
+      lost = true;  
     }
 
     pac_style.display = 'none';
