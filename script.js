@@ -11,7 +11,8 @@ let container = document.getElementById("container")
     ghost4 = {x:1, y:1, last_dir: parseInt(Math.random()*4)};
     score = 0
     lost = false
-    ready = false 
+    ready = false
+    audioPlayed = false;  
     spin = 0
     grid = [[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
             [2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2],
@@ -30,8 +31,7 @@ let container = document.getElementById("container")
             [2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2],
             [2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2],
             [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]]
-
-
+    
 //funks
 
 function displayGrid(){
@@ -65,18 +65,20 @@ function coinCheck(){
     }
 }
 function lossCheck(ghost_style) {
-    if ((pac_style.top === ghost_style.top) && (pac_style.left === ghost_style.left) && ready === true) {
+    if ((pac_style.top === ghost_style.top) && (pac_style.left === ghost_style.left) && ready === true && !audioPlayed) {
         gameover.style.display = 'flex';
-        var audio = new Audio('/tunes/Death.mp3');
+        var audio = new Audio('tunes/Death.mp3');
         audio.play();
+        audioPlayed = true; // Set the variable to true to indicate audio has been played
         pac_style.display = 'none';
         ghost1_style.display = 'none';
         ghost2_style.display = 'none';
         ghost3_style.display = 'none';
         ghost4_style.display = 'none';
-        lost = true
+        lost = true;
     }
 }
+
 
 
 function displayPac(){
