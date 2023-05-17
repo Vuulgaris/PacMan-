@@ -21,6 +21,5 @@ initialize(): Initializes the game by calling necessary functions to display Pac
 Key event listeners: Listens for arrow key presses and updates Pacman's position accordingly, taking into account the game grid and collision with bricks.
 ghosted(): Function to handle the movement of the ghosts. It randomly selects a direction for each ghost, avoiding the last direction, and updates their positions on the screen.
 setInterval() calls: These intervals control the game logic. The first interval sets the game to start after a certain delay, hiding the game's loading message. The second interval checks for collisions between Pacman and ghosts at a faster rate. The third interval updates the positions of the ghosts at regular intervals.
-Feel free to explore and enjoy playing Pacman!
 
 Note: This program assumes the presence of HTML and CSS elements with specific IDs and styles, which are not included in this readme.
