@@ -71,7 +71,7 @@ function lossCheck(ghost_style) {
         audio.play();
         audioplayed = true
     }
-    if ((pac_style.top === ghost_style.top) && (pac_style.left === ghost_style.left) && ready === true) {
+    if ((pac_style.top === ghost_style.top) && (pac_style.left === ghost_style.left) && ready === true)) {
         gameover.style.display = 'flex';
         pac_style.display = 'none';
         ghost1_style.display = 'none';
