@@ -12,6 +12,7 @@ let container = document.getElementById("container")
     score = 0
     lost = false
     ready = false 
+    audioplayed = false
     spin = 0
     grid = [[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
             [2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2],
@@ -65,10 +66,13 @@ function coinCheck(){
     }
 }
 function lossCheck(ghost_style) {
-    if ((pac_style.top === ghost_style.top) && (pac_style.left === ghost_style.left) && ready === true)&& !lost) {
-        gameover.style.display = 'flex';
+    if (!audioplayed){
         var audio = new Audio('tunes/Death.mp3');
         audio.play();
+        audioplayed = true
+    }
+    if ((pac_style.top === ghost_style.top) && (pac_style.left === ghost_style.left) && ready === true)) {
+        gameover.style.display = 'flex';
         pac_style.display = 'none';
         ghost1_style.display = 'none';
         ghost2_style.display = 'none';
