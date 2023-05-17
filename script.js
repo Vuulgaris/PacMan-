@@ -1,4 +1,3 @@
-
 let container = document.getElementById("container")
     pac_style = document.getElementById("pacman").style
     ghost1_style = document.getElementById("ghost1").style
@@ -16,21 +15,22 @@ let container = document.getElementById("container")
     spin = 0
     grid = [[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
             [2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2],
-            [2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2, 1, 2],
-            [2, 1, 2, 1, 1, 2, 1, 2, 1, 1, 2, 1, 2, 1, 2],
-            [2, 1, 2, 1, 2, 2, 2, 2, 2, 1, 2, 1, 2, 1, 2],
-            [2, 1, 2, 1, 2, 1, 1, 1, 2, 1, 2, 1, 2, 1, 2],
-            [2, 1, 2, 2, 2, 1, 2, 1, 2, 1, 2, 2, 2, 1, 2],
+            [2, 1, 1, 2, 1, 1, 1, 1, 1, 2, 2, 1, 2, 1, 2],
+            [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 2],
+            [2, 1, 1, 1, 1, 1, 2, 2, 1, 1, 2, 1, 2, 1, 2],
+            [2, 1, 1, 1, 2, 1, 1, 1, 2, 1, 2, 1, 2, 1, 2],
+            [2, 1, 1, 2, 2, 1, 2, 1, 1, 1, 2, 2, 2, 1, 2],
             [2, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1, 2],
-            [2, 1, 1, 2, 2, 1, 2, 2, 2, 1, 2, 2, 2, 2, 2],
+            [2, 1, 1, 1, 2, 1, 1, 1, 2, 1, 2, 2, 2, 2, 2],
+            [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 2],
+            [2, 2, 1, 1, 2, 2, 2, 0, 2, 2, 2, 1, 1, 2, 2],
             [2, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 2],
-            [2, 2, 2, 1, 2, 2, 2, 0, 2, 2, 2, 1, 1, 2, 2],
-            [2, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 2],
-            [2, 2, 3, 2, 2, 1, 2, 2, 2, 1, 2, 2, 2, 1, 2],
+            [2, 2, 3, 2, 1, 1, 2, 2, 2, 1, 2, 2, 2, 1, 2],
             [2, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1, 2],
             [2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2],
             [2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2],
             [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]]
+
 
 //funks
 
@@ -77,6 +77,7 @@ function lossCheck(ghost_style) {
         lost = true
     }
 }
+
 
 function displayPac(){
     pac_style.top = ((pacman.y)*30)+'px'
@@ -130,28 +131,42 @@ document.addEventListener("keyup", function (event) {
 });
 intialize()
 
-//ghost movements
 function ghosted(ghost_x, ghost_y, last_dir, ghost_style) {
-    if ((grid[ghost_y][ghost_x]< grid[0].length) && last_dir === 0) {
-        ghost_style.left = (ghost_x * 30) + 'px';
-        ghost_x++;
+    var pac_x = pacman.x; // Assuming pacman_x is the x-coordinate of Pacman
+    var pac_y = pacman.y; // Assuming pacman_y is the y-coordinate of Pacman
+  
+    var random_move = Math.random() < 0.3; // Change the probability to adjust the randomness
+  
+    var directions = [0, 1, 2, 3];
+    directions.splice(last_dir, 1);
+  
+    var random_dir = directions[Math.floor(Math.random() * directions.length)];
+  
+    if (random_dir === 0 && ghost_x < pac_x && grid[ghost_y][ghost_x + 1] !== 2) {
+      ghost_x++;
+    } else if (random_dir === 1 && ghost_x > pac_x && grid[ghost_y][ghost_x - 1] !== 2) {
+      ghost_x--;
+    } else if (random_dir === 2 && ghost_y < pac_y && grid[ghost_y + 1][ghost_x] !== 2) {
+      ghost_y++;
+    } else if (random_dir === 3 && ghost_y > pac_y && grid[ghost_y - 1][ghost_x] !== 2) {
+      ghost_y--;
     }
-    if ((grid[ghost_y][ghost_x - 1] != 2) && last_dir === 1) {
-        ghost_style.left = (ghost_x * 30) + 'px';
-        ghost_x--;
+  
+    last_dir = random_dir;
+  
+    ghost_style.left = (ghost_x * 30) + 'px';
+    ghost_style.top = (ghost_y * 30) + 'px';
+  
+    if (ghost_y === 14) {
+      ghost_y = 1;
+      ghost_x = parseInt(Math.random() * 10 + 1);
+      console.log(ghost_x);
     }
-    if (last_dir === 2) {
-        ghost_style.top = (ghost_y * 30) + 'px';
-        ghost_y++;
-    }
+  
+    return [ghost_x, ghost_y, last_dir];
+  }
+  
 
-    if (ghost_y === 16) {
-        ghost_y = 1;
-        ghost_x = parseInt(Math.random()*10+1);
-        console.log(ghost_x)
-    }
-    return [ghost_x, ghost_y];
-}
 
 setInterval(() => {
     ready = true
@@ -167,33 +182,28 @@ setInterval(() => {
 
     
 }, 10);
-setInterval(() => {
-ghost1.last_dir = parseInt(Math.random()*4)
-ghost2.last_dir = parseInt(Math.random()*4)
-ghost3.last_dir = parseInt(Math.random()*4)
-ghost4.last_dir = parseInt(Math.random()*4)
-let [new_ghost1_x, new_ghost1_y] = ghosted(ghost1.x, ghost1.y, ghost1.last_dir, ghost1_style);
-let [new_ghost2_x, new_ghost2_y] = ghosted(ghost2.x, ghost2.y, ghost2.last_dir, ghost2_style);
-let [new_ghost3_x, new_ghost3_y] = ghosted(ghost3.x, ghost3.y, ghost3.last_dir, ghost3_style);
-let [new_ghost4_x, new_ghost4_y] = ghosted(ghost4.x, ghost4.y, ghost4.last_dir, ghost4_style);
-ghost1.x = new_ghost1_x;
-ghost1.y = new_ghost1_y;
-ghost2.x = new_ghost2_x;
-ghost2.y = new_ghost2_y;
-ghost3.x = new_ghost3_x;
-ghost3.y = new_ghost3_y;
-ghost4.x = new_ghost4_x;
-ghost4.y = new_ghost4_y;
-if(lost === true){
-    spin+= 360
+const ghosts = [
+    { ghost: ghost1, style: ghost1_style },
+    { ghost: ghost2, style: ghost2_style },
+    { ghost: ghost3, style: ghost3_style },
+    { ghost: ghost4, style: ghost4_style }
+  ];
+  
+  setInterval(() => {
+    ghosts.forEach((ghostObj) => {
+        ghostObj.ghost.last_dir = parseInt(Math.random() * 4);
+        const [new_ghost_x, new_ghost_y] = ghosted(
+        ghostObj.ghost.x,
+        ghostObj.ghost.y,
+        ghostObj.ghost.last_dir,
+        ghostObj.style
+    );
+    ghostObj.ghost.x = new_ghost_x;
+    ghostObj.ghost.y = new_ghost_y;
+});
 
-    container.style.transform = 'rotate(' + spin +  'deg)'
-
-}
+    if (lost === true) {
+        spin += 360;
+        container.style.transform = 'rotate(' + spin + 'deg)';
+    }
 }, 200);
-
-
-
-
-
-
