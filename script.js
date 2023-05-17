@@ -78,29 +78,6 @@ function lossCheck(ghost_style) {
         lost = true;
     }
 }
-
-function playIntroMusic() {
-  var audio = new Audio('tunes/Intro.mp3');
-  audio.play();
-}
-
-// Variable to keep track of whether intro music has played
-var introMusicPlayed = false;
-
-// Event listener for keydown
-document.addEventListener("keydown", function(event) {
-  // Check if intro music has not been played yet and it's the first keydown event
-  if (!introMusicPlayed) {
-    // Play the intro music
-    playIntroMusic();
-    // Set the introMusicPlayed variable to true to prevent playing it again
-    introMusicPlayed = true;
-  }
-  
-  // Rest of your existing keydown event handling code goes here...
-  // ...
-});
-
 function displayPac(){
     pac_style.top = ((pacman.y)*30)+'px'
     pac_style.left = ((pacman.x)*30)+'px'  
