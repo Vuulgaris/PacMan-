@@ -177,7 +177,7 @@ function ghosted(ghost_x, ghost_y, last_dir, ghost_style) {
     ghost_style.left = (ghost_x * 30) + 'px';
     ghost_style.top = (ghost_y * 30) + 'px';
   
-    if (ghost_y === 16) {
+    if (ghost_y === 14) {
       ghost_y = 1;
       ghost_x = parseInt(Math.random() * 10 + 1);
       console.log(ghost_x);
