@@ -79,7 +79,7 @@ function lossCheck(ghost_style) {
     }
 }
 function playIntroMusic() {
-  var audio = new Audio('tunes/intro.mp3');
+  var audio = new Audio('/tunes/Intro.mp3');
   audio.play();
 }
 
