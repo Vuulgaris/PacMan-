@@ -32,7 +32,7 @@ let container = document.getElementById("container")
             [2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2],
             [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]]
     
-//funks
+//funk
 
 function displayGrid(){
     container.innerHTML= null
