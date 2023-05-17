@@ -157,7 +157,7 @@ function ghosted(ghost_x, ghost_y, last_dir, ghost_style) {
     ghost_style.left = (ghost_x * 30) + 'px';
     ghost_style.top = (ghost_y * 30) + 'px';
   
-    if (ghost_y === 14) {
+    if (ghost_y === 16) {
       ghost_y = 1;
       ghost_x = parseInt(Math.random() * 10 + 1);
       console.log(ghost_x);
@@ -182,28 +182,27 @@ setInterval(() => {
 
     
 }, 10);
-const ghosts = [
-    { ghost: ghost1, style: ghost1_style },
-    { ghost: ghost2, style: ghost2_style },
-    { ghost: ghost3, style: ghost3_style },
-    { ghost: ghost4, style: ghost4_style }
-  ];
-  
-  setInterval(() => {
-    ghosts.forEach((ghostObj) => {
-        ghostObj.ghost.last_dir = parseInt(Math.random() * 4);
-        const [new_ghost_x, new_ghost_y] = ghosted(
-        ghostObj.ghost.x,
-        ghostObj.ghost.y,
-        ghostObj.ghost.last_dir,
-        ghostObj.style
-    );
-    ghostObj.ghost.x = new_ghost_x;
-    ghostObj.ghost.y = new_ghost_y;
-});
+setInterval(() => {
+ghost1.last_dir = parseInt(Math.random()*4)
+ghost2.last_dir = parseInt(Math.random()*4)
+ghost3.last_dir = parseInt(Math.random()*4)
+ghost4.last_dir = parseInt(Math.random()*4)
+let [new_ghost1_x, new_ghost1_y] = ghosted(ghost1.x, ghost1.y, ghost1.last_dir, ghost1_style);
+let [new_ghost2_x, new_ghost2_y] = ghosted(ghost2.x, ghost2.y, ghost2.last_dir, ghost2_style);
+let [new_ghost3_x, new_ghost3_y] = ghosted(ghost3.x, ghost3.y, ghost3.last_dir, ghost3_style);
+let [new_ghost4_x, new_ghost4_y] = ghosted(ghost4.x, ghost4.y, ghost4.last_dir, ghost4_style);
+ghost1.x = new_ghost1_x;
+ghost1.y = new_ghost1_y;
+ghost2.x = new_ghost2_x;
+ghost2.y = new_ghost2_y;
+ghost3.x = new_ghost3_x;
+ghost3.y = new_ghost3_y;
+ghost4.x = new_ghost4_x;
+ghost4.y = new_ghost4_y;
+if(lost === true){
+    spin+= 360
 
-    if (lost === true) {
-        spin += 360;
-        container.style.transform = 'rotate(' + spin + 'deg)';
-    }
+    container.style.transform = 'rotate(' + spin +  'deg)'
+
+}
 }, 200);
