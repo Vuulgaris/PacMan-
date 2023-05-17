@@ -12,7 +12,6 @@ let container = document.getElementById("container")
     score = 0
     lost = false
     ready = false 
-    audioplayed = false
     spin = 0
     grid = [[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
             [2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2],
