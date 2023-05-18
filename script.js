@@ -153,7 +153,7 @@ intialize()
 function ghosted(ghost_x, ghost_y, last_dir, ghost_style) {
     var pac_x = pacman.x; 
     var pac_y = pacman.y; 
-    var random_move = Math.random() < 0.3; 
+    var random_move = Math.random() < 0.5; 
     var directions = [0, 1, 2, 3];
     directions.splice(last_dir, 1);
 
@@ -239,4 +239,4 @@ const ghosts = [
         spin += 360;
         container.style.transform = 'rotate(' + spin + 'deg)';
     }
-}, 200);
+}, 400);
