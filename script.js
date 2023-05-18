@@ -150,42 +150,55 @@ document.addEventListener("keyup", function (event) {
     }
 });
 intialize()
-
 function ghosted(ghost_x, ghost_y, last_dir, ghost_style) {
-    var pac_x = pacman.x; // Assuming pacman_x is the x-coordinate of Pacman
-    var pac_y = pacman.y; // Assuming pacman_y is the y-coordinate of Pacman
-  
-    var random_move = Math.random() < 0.3; // Change the probability to adjust the randomness
-  
+    var pac_x = pacman.x; 
+    var pac_y = pacman.y; 
+    var random_move = Math.random() < 0.3; 
     var directions = [0, 1, 2, 3];
     directions.splice(last_dir, 1);
-  
-    var random_dir = directions[Math.floor(Math.random() * directions.length)];
-  
-    if (random_dir === 0 && ghost_x < pac_x && grid[ghost_y][ghost_x + 1] !== 2) {
-      ghost_x++;
-    } else if (random_dir === 1 && ghost_x > pac_x && grid[ghost_y][ghost_x - 1] !== 2) {
-      ghost_x--;
-    } else if (random_dir === 2 && ghost_y < pac_y && grid[ghost_y + 1][ghost_x] !== 2) {
-      ghost_y++;
-    } else if (random_dir === 3 && ghost_y > pac_y && grid[ghost_y - 1][ghost_x] !== 2) {
-      ghost_y--;
+
+    var random_dir;
+    if (random_move) {
+        random_dir = directions[Math.floor(Math.random() * directions.length)];
+    } else {
+        // Determine the direction to pursue the Pacman
+        if (ghost_x < pac_x && grid[ghost_y][ghost_x + 1] !== 2) {
+            random_dir = 0;
+        } else if (ghost_x > pac_x && grid[ghost_y][ghost_x - 1] !== 2) {
+            random_dir = 1;
+        } else if (ghost_y < pac_y && grid[ghost_y + 1][ghost_x] !== 2) {
+            random_dir = 2;
+        } else if (ghost_y > pac_y && grid[ghost_y - 1][ghost_x] !== 2) {
+            random_dir = 3;
+        } else {
+            // If no valid direction is available, exit the function
+            return [ghost_x, ghost_y, last_dir];
+        }
     }
-  
+
+    // Update ghost position based on the chosen direction
+    if (random_dir === 0) {
+        ghost_x++;
+    } else if (random_dir === 1) {
+        ghost_x--;
+    } else if (random_dir === 2) {
+        ghost_y++;
+    } else if (random_dir === 3) {
+        ghost_y--;
+    }
     last_dir = random_dir;
-  
+
     ghost_style.left = (ghost_x * 30) + 'px';
     ghost_style.top = (ghost_y * 30) + 'px';
-  
+
     if (ghost_y === 14) {
-      ghost_y = 1;
-      ghost_x = parseInt(Math.random() * 10 + 1);
-      console.log(ghost_x);
+        ghost_y = 1;
+        ghost_x = parseInt(Math.random() * 10 + 1);
+        console.log(ghost_x);
     }
-  
     return [ghost_x, ghost_y, last_dir];
-  }
-  
+}
+
 
 
 setInterval(() => {
