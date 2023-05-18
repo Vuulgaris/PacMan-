@@ -65,7 +65,7 @@ function coinCheck(){
 function lossCheck(ghost_style) {
     if ((pac_style.top === ghost_style.top) && (pac_style.left === ghost_style.left) && ready === true && !audioPlayed) {
         gameover.style.display = 'flex';
-        var audio = new Audio('tunes/Death.mp3');
+        var audio = new Audio('/tunes/Death.mp3');
         audio.play();
         audioPlayed = true; 
         pac_style.display = 'none';
@@ -77,7 +77,7 @@ function lossCheck(ghost_style) {
     }
 }
 function playIntroMusic() {
-    var audio = new Audio('tunes/Intro.mp3');
+    var audio = new Audio('/tunes/Intro.mp3');
     audio.play();
 }
 
@@ -99,48 +99,67 @@ function intialize(){
     displayGrid() 
 }
 
-document.addEventListener("keyup", function (event) {
-    if (event.key === "ArrowRight" && grid[pacman.y][pacman.x + 1] !== 2) {
-        pacman.x += 1;
-        pac_style.transform = 'rotate(0deg)';
-        intialize();
-    }
+document.addEventListener("keydown", function(event) {
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft" || event.key === "ArrowUp" || event.key === "ArrowDown") {
+        let newX = pacman.x;
+        let newY = pacman.y;
+        let rotation = 0;
 
-    if (event.key === "ArrowLeft" && grid[pacman.y][pacman.x - 1] !== 2) {
-        pacman.x -= 1;
-        pac_style.transform = 'rotate(180deg)';
-        intialize();
-    }
-
-    if (event.key === "ArrowUp" && grid[pacman.y - 1][pacman.x] !== 2) {
-        pacman.y -= 1;
-        pac_style.transform = 'rotate(270deg)';
-        intialize();
-    }
-
-    if (event.key === "ArrowDown" && grid[pacman.y + 1][pacman.x] !== 2) {
-        pacman.y += 1;
-        pac_style.transform = 'rotate(90deg)';
-        intialize();
+        if (event.key === "ArrowRight" && grid[pacman.y][pacman.x + 1] !== 2) {
+            newX += 1;
+            rotation = 0;
+        } else if (event.key === "ArrowLeft" && grid[pacman.y][pacman.x - 1] !== 2) {
+            newX -= 1;
+            rotation = 180;
+        } else if (event.key === "ArrowUp" && grid[pacman.y - 1][pacman.x] !== 2) {
+            newY -= 1;
+            rotation = 270;
+        } else if (event.key === "ArrowDown" && grid[pacman.y + 1][pacman.x] !== 2) {
+            newY += 1;
+            rotation = 90;
+        }
+        if (newX !== pacman.x || newY !== pacman.y) {
+            pacman.x = newX;
+            pacman.y = newY;
+            pac_style.transform = `rotate(${rotation}deg)`;
+            intialize();
+        }
     }
 });
-intialize() 
+
+intialize()
 
 function ghosted(ghost_x, ghost_y, last_dir, ghost_style) {
     var pac_x = pacman.x; 
     var pac_y = pacman.y; 
+    var random_move = Math.random() < 0.3; 
     var directions = [0, 1, 2, 3];
     directions.splice(last_dir, 1);
 
-    var random_dir = directions[Math.floor(Math.random() * directions.length)];
+    var random_dir;
+    if (random_move) {
+        random_dir = directions[Math.floor(Math.random() * directions.length)];
+    } else {
+        if (ghost_x < pac_x && grid[ghost_y][ghost_x + 1] !== 2) {
+            random_dir = 0;
+        } else if (ghost_x > pac_x && grid[ghost_y][ghost_x - 1] !== 2) {
+            random_dir = 1;
+        } else if (ghost_y < pac_y && grid[ghost_y + 1][ghost_x] !== 2) {
+            random_dir = 2;
+        } else if (ghost_y > pac_y && grid[ghost_y - 1][ghost_x] !== 2) {
+            random_dir = 3;
+        } else {
+            return [ghost_x, ghost_y, last_dir];
+        }
+    }
 
-    if (random_dir === 0 && ghost_x < pac_x && grid[ghost_y][ghost_x + 1] !== 2) {
+    if (random_dir === 0 && grid[ghost_y][ghost_x + 1] !== 2) {
         ghost_x++;
-    } else if (random_dir === 1 && ghost_x > pac_x && grid[ghost_y][ghost_x - 1] !== 2) {
+    } else if (random_dir === 1 && grid[ghost_y][ghost_x - 1] !== 2) {
         ghost_x--;
-    } else if (random_dir === 2 && ghost_y < pac_y && grid[ghost_y + 1][ghost_x] !== 2) {
+    } else if (random_dir === 2 && grid[ghost_y + 1][ghost_x] !== 2) {
         ghost_y++;
-    } else if (random_dir === 3 && ghost_y > pac_y && grid[ghost_y - 1][ghost_x] !== 2) {
+    } else if (random_dir === 3 && grid[ghost_y - 1][ghost_x] !== 2) {
         ghost_y--;
     }
     last_dir = random_dir;
@@ -155,6 +174,7 @@ function ghosted(ghost_x, ghost_y, last_dir, ghost_style) {
     }
     return [ghost_x, ghost_y, last_dir];
 }
+
 
 setInterval(() => {
     ready = true
@@ -193,5 +213,4 @@ setInterval(() => {
         spin += 360;
         container.style.transform = 'rotate(' + spin + 'deg)';
     }
-}, 200);
-
+}, 300);
