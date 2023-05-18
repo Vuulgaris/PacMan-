@@ -64,7 +64,7 @@ function coinCheck(){
 function lossCheck(ghost_style) {
     if ((pac_style.top === ghost_style.top) && (pac_style.left === ghost_style.left) && ready === true && !audioPlayed) {
         gameover.style.display = 'flex';
-        var audio = new Audio('/tunes/Death.mp3');
+        var audio = new Audio('tunes/Death.mp3');
         audio.play();
         audioPlayed = true; 
         pac_style.display = 'none';
@@ -76,7 +76,7 @@ function lossCheck(ghost_style) {
     }
 }
 function playIntroMusic() {
-    var audio = new Audio('/tunes/Intro.mp3');
+    var audio = new Audio('tunes/Intro.mp3');
     audio.play();
 }
 
