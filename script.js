@@ -123,7 +123,7 @@ document.addEventListener("keyup", function (event) {
         intialize();
     }
 });
-intialize()
+intialize() 
 
 function ghosted(ghost_x, ghost_y, last_dir, ghost_style) {
     var pac_x = pacman.x; 
