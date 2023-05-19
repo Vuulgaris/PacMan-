@@ -1,27 +1,19 @@
-# Pacman Program
+# Pacman!
 
-This is a **Pacman game** implemented in JavaScript. The program allows the player to control Pacman using the arrow keys and navigate through a grid while collecting coins and avoiding ghosts. The game features a scoring system, game over condition, and animation effects.
-
+This is an implementation of **Pacman** using HTML,CSS, and JavaScript(and some images from the Super MARIO world!) 
 ## Program Details
-
-The program consists of the following main components:
-
-- `container`: The HTML element that serves as the game screen container.
-- `pacman`: An object representing Pacman, with `x` and `y` properties representing the current coordinates.
-- `ghost1`, `ghost2`, `ghost3`, `ghost4`: Objects representing the ghosts, each with `x`, `y`, and `last_dir` properties.
-- `score`: A variable to store the current score.
-- `lost`: A boolean variable indicating whether the game is lost.
-- `spin`: A variable to control the rotation of the game screen when the game is lost.
-- `grid`: A 2D array representing the game grid, with different values for different elements (coins, bricks, stars, and empty spaces).
 
 The program includes the following functions:
 
 - `displayGrid()`: Renders the game grid on the screen, representing different elements as HTML div elements.
-- `coinCheck()`: Checks if Pacman is on a coin or star and updates the score accordingly.
+
+- `coinCheck()`: Checks if Pacman is on a coin or star and updates the score and grid accordingly.
+
 - `lossCheck(ghost_style)`: Checks if Pacman collides with a ghost and triggers the game over condition if necessary.
+
 - `displayPac()`: Updates the position of Pacman on the screen.
-- `initialize()`: Initializes the game by calling necessary functions to display Pacman, check for coins, and render the grid.
-- Key event listeners: Listens for arrow key presses and updates Pacman's position accordingly, taking into account the game grid and collision with bricks.
-- `ghosted()`: Function to handle the movement of the ghosts. It randomly selects a direction for each ghost, avoiding the last direction, and updates their positions on the screen.
-- `setInterval()` calls: These intervals control the game logic. The first interval sets the game to start after a certain delay, hiding the game's loading message. The second interval checks for collisions between Pacman and ghosts at a faster rate. The third interval updates the positions of the ghosts at regular intervals.
+
+- `ghosted()`: Handles the movement of the ghosts. I designed a method here that incorporates both randomness and pacman's direction in choosing the next move for the ghost called in the function, as I found it more challenging and it produced greater variety. A random boolean chooses at a set interval whether to chase pac man or move randomly. If the ghost isn't chasing Pacman, it randomly selects a direction, avoiding the last direction, and updates the ghost's position on the screen.
+
+- `setInterval()` calls: These intervals call the game logic. The first interval sets the game to start after a certain delay, allowing pacman a few brief moments of invincibility and then hiding the game's loading message. The second interval checks for collisions between Pacman and ghosts at a faster rate. The third interval updates the positions of the ghosts at less regular intervals, preventing them from moving too quickly.
 
