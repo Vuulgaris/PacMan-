@@ -100,6 +100,29 @@ h1{
 
     
 }
+#plus100 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 48px;
+    color: red;
+    animation: moveAcrossScreen 3s linear;
+  }
+  @keyframes moveAcrossScreen {
+    0% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(calc(100% + 100px));
+      opacity: 0;
+    }
+  }
+  
+ 
+    
+
 #ghost4{
     width: 25px;
     height: 25px;
